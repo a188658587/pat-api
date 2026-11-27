@@ -1,0 +1,853 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>专利及商标行业统一数据通信接口规范 · 推广说明</title>
+<style>
+:root{
+  --bg:#f5f7fb; --card:#fff; --ink:#0f1b33; --sub:#55627a; --line:#e3e8f1;
+  --brand:#2357ff; --brand2:#00b8a9; --warn:#ff8a00; --pur:#7b5cff; --red:#e5484d;
+  --dark:#0b1530;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Segoe UI",sans-serif;background:var(--bg);color:var(--ink);line-height:1.7;font-size:15px}
+a{color:inherit;text-decoration:none}
+code,pre{font-family:"SF Mono",Menlo,Consolas,monospace}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+
+/* nav */
+nav{position:sticky;top:0;z-index:50;background:rgba(11,21,48,.92);backdrop-filter:blur(10px);border-bottom:1px solid rgba(255,255,255,.08)}
+nav .wrap{display:flex;align-items:center;height:60px;gap:28px}
+nav .logo{color:#fff;font-weight:700;display:flex;align-items:center;gap:10px;white-space:nowrap}
+nav .logo i{width:28px;height:28px;border-radius:8px;background:linear-gradient(135deg,var(--brand),var(--brand2));display:inline-block}
+nav ul{list-style:none;display:flex;gap:20px;overflow-x:auto}
+nav ul a{color:#b8c3dc;font-size:14px;white-space:nowrap}
+nav ul a:hover{color:#fff}
+
+/* hero */
+.hero{background:radial-gradient(1200px 500px at 80% -10%,rgba(35,87,255,.55),transparent 60%),radial-gradient(800px 400px at 0% 100%,rgba(0,184,169,.35),transparent 60%),var(--dark);color:#fff;padding:90px 0 110px;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}
+.tag{display:inline-block;padding:4px 12px;border:1px solid rgba(255,255,255,.25);border-radius:99px;font-size:13px;color:#cfe0ff;margin-bottom:18px}
+.hero h1{font-size:44px;line-height:1.25;font-weight:800;letter-spacing:.5px}
+.hero h1 span{background:linear-gradient(90deg,#7fb0ff,#4ff0d9);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p.lead{margin:20px 0 30px;color:#c3cde4;font-size:17px;max-width:560px}
+.btns{display:flex;gap:14px;flex-wrap:wrap}
+.btn{padding:12px 24px;border-radius:10px;font-weight:600;font-size:15px}
+.btn.p{background:linear-gradient(135deg,var(--brand),#3f7bff);color:#fff;box-shadow:0 8px 24px rgba(35,87,255,.4)}
+.btn.g{border:1px solid rgba(255,255,255,.3);color:#fff}
+.kpis{display:flex;gap:34px;margin-top:44px}
+.kpis b{display:block;font-size:28px;color:#fff}
+.kpis span{color:#9fb0d0;font-size:13px}
+
+/* section */
+section{padding:80px 0}
+section.alt{background:#fff}
+.sh{text-align:center;margin-bottom:48px}
+.sh small{color:var(--brand);font-weight:700;letter-spacing:2px;font-size:13px}
+.sh h2{font-size:32px;margin:6px 0 10px}
+.sh p{color:var(--sub);max-width:720px;margin:0 auto}
+
+.grid{display:grid;gap:22px}
+.g3{grid-template-columns:repeat(3,1fr)}
+.g4{grid-template-columns:repeat(4,1fr)}
+.g2{grid-template-columns:repeat(2,1fr)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:26px;transition:.2s}
+.card:hover{transform:translateY(-3px);box-shadow:0 14px 34px rgba(15,27,51,.08)}
+.card .ic{width:46px;height:46px;border-radius:12px;display:grid;place-items:center;font-size:22px;margin-bottom:14px}
+.card h3{font-size:18px;margin-bottom:8px}
+.card p,.card li{color:var(--sub);font-size:14px}
+.card ul{padding-left:18px}
+
+.pain{display:grid;grid-template-columns:1fr 80px 1fr;gap:20px;align-items:stretch}
+.pain .col{border-radius:16px;padding:28px}
+.pain .bad{background:#fff4f4;border:1px solid #ffd9d9}
+.pain .good{background:#effbf9;border:1px solid #c7f0ea}
+.pain h3{margin-bottom:14px}
+.pain li{margin:8px 0 8px 18px;color:#3a4660}
+.pain .arrow{display:grid;place-items:center;font-size:40px;color:var(--brand)}
+
+.diagram{background:#fff;border:1px solid var(--line);border-radius:18px;padding:20px;overflow-x:auto}
+.diagram svg{display:block;margin:0 auto;max-width:100%;height:auto}
+.caption{color:var(--sub);font-size:13px;text-align:center;margin-top:12px}
+
+/* layers */
+.layers{display:flex;flex-direction:column;gap:14px}
+.layer{display:grid;grid-template-columns:200px 1fr;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:#fff}
+.layer .ln{padding:22px;color:#fff;font-weight:700;display:flex;flex-direction:column;justify-content:center}
+.layer .ln small{font-weight:400;opacity:.85}
+.layer .lc{padding:18px 22px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.chip{padding:6px 12px;border-radius:8px;background:#f0f4ff;color:#2a3d73;font-size:13px;border:1px solid #dfe6fb}
+.l1 .ln{background:linear-gradient(135deg,#8a94a8,#6b768c)}
+.l2 .ln{background:linear-gradient(135deg,var(--brand2),#079486)}
+.l3 .ln{background:linear-gradient(135deg,var(--brand),#163bb8)}
+.l1 .lc{background:repeating-linear-gradient(45deg,#fafbfd,#fafbfd 10px,#f3f5f9 10px,#f3f5f9 20px)}
+
+/* msg types */
+.mt .card{border-top:4px solid}
+.mt code{display:inline-block;background:#f3f5fa;border-radius:6px;padding:1px 8px;font-size:13px;color:#2a3d73;margin-bottom:8px}
+
+/* tabs */
+.tabs{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-bottom:22px}
+.tabs button{border:1px solid var(--line);background:#fff;padding:9px 18px;border-radius:99px;font-size:14px;cursor:pointer;color:var(--sub);font-family:inherit}
+.tabs button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.panel{display:none}
+.panel.on{display:block}
+table{width:100%;border-collapse:collapse;background:#fff;border-radius:14px;overflow:hidden;border:1px solid var(--line)}
+th,td{padding:13px 16px;text-align:left;border-bottom:1px solid var(--line);font-size:14px;vertical-align:top}
+th{background:#f6f8fc;color:#3a4660;font-weight:600}
+tr:last-child td{border-bottom:none}
+td code{background:#eef2ff;color:#2347c9;padding:2px 7px;border-radius:6px;font-size:12.5px;white-space:nowrap}
+.badge{display:inline-block;font-size:12px;padding:2px 9px;border-radius:99px;font-weight:600}
+.must{background:#ffe9e9;color:#c62f34}
+.opt{background:#eaf6ff;color:#1769c2}
+
+/* code */
+.codebox{background:#0d1733;color:#d6e2ff;border-radius:16px;padding:22px 24px;font-size:13px;line-height:1.75;overflow-x:auto;position:relative}
+.codebox .t{position:absolute;top:12px;right:16px;font-size:12px;color:#7d8bb0}
+.k{color:#7fb0ff}.s{color:#9ef0c2}.n{color:#ffcb6b}.c{color:#6c7aa3}
+
+/* steps */
+.steps{counter-reset:s;display:grid;grid-template-columns:repeat(6,1fr);gap:14px}
+.step{background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px 16px;position:relative}
+.step::before{counter-increment:s;content:counter(s);width:32px;height:32px;border-radius:50%;background:linear-gradient(135deg,var(--brand),var(--brand2));color:#fff;display:grid;place-items:center;font-weight:700;margin-bottom:12px}
+.step h4{font-size:15px;margin-bottom:6px}
+.step p{font-size:13px;color:var(--sub)}
+
+/* timeline */
+.tl{position:relative;padding-left:28px}
+.tl::before{content:"";position:absolute;left:8px;top:6px;bottom:6px;width:2px;background:linear-gradient(var(--brand),var(--brand2))}
+.tl .it{position:relative;margin-bottom:22px}
+.tl .it::before{content:"";position:absolute;left:-26px;top:7px;width:14px;height:14px;border-radius:50%;background:#fff;border:3px solid var(--brand)}
+.tl .it b{color:var(--brand)}
+.tl .it p{color:var(--sub);font-size:14px}
+
+.err{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.err div{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.err b{font-family:"SF Mono",Menlo,monospace;font-size:18px;color:var(--brand)}
+.err span{display:block;font-size:13px;color:var(--sub)}
+
+.note{background:#fff8ec;border:1px solid #ffe2b3;color:#7a4b00;padding:12px 16px;border-radius:10px;font-size:13px;margin-top:18px}
+
+.cta{background:linear-gradient(135deg,#1a3fd6,#0aa596);color:#fff;border-radius:24px;padding:56px;text-align:center}
+.cta h2{font-size:30px;margin-bottom:10px}
+.cta p{opacity:.9;margin-bottom:26px}
+.cta .btn{background:#fff;color:#1a3fd6}
+
+/* open source */
+.langs{display:grid;grid-template-columns:repeat(6,1fr);gap:14px}
+.lang{background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px 16px;text-align:center;transition:.2s}
+.lang:hover{transform:translateY(-3px);box-shadow:0 14px 34px rgba(15,27,51,.08)}
+.lang .lg{width:56px;height:56px;border-radius:14px;margin:0 auto 12px;display:grid;place-items:center;color:#fff;font-weight:800;font-size:17px;font-family:"SF Mono",Menlo,monospace}
+.lang h4{font-size:16px}
+.lang small{display:block;color:var(--brand);font-size:12px;margin:4px 0 8px;font-family:"SF Mono",Menlo,monospace}
+.lang p{font-size:12.5px;color:var(--sub)}
+.oss{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.oss div{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.oss b{display:block;font-size:15px;margin-bottom:4px}
+.oss span{font-size:13px;color:var(--sub)}
+.ossbanner{background:linear-gradient(135deg,#0d1733,#1a2c66);color:#fff;border-radius:18px;padding:26px 30px;display:flex;gap:24px;align-items:center;margin-bottom:26px}
+.ossbanner .big{font-size:40px}
+.ossbanner h3{font-size:20px;margin-bottom:4px}
+.ossbanner p{color:#c3cde4;font-size:14px}
+@media screen and (max-width:960px){.langs{grid-template-columns:repeat(2,1fr)}.oss{grid-template-columns:1fr}.ossbanner{flex-direction:column;text-align:center}}
+
+footer{background:var(--dark);color:#8b98b8;padding:34px 0;font-size:13px;text-align:center}
+
+@media screen and (max-width:960px){
+  .hero .wrap,.g3,.g4,.g2,.pain{grid-template-columns:1fr}
+  .pain .arrow{transform:rotate(90deg)}
+  .steps{grid-template-columns:repeat(2,1fr)}
+  .err{grid-template-columns:repeat(2,1fr)}
+  .layer{grid-template-columns:1fr}
+  .hero h1{font-size:32px}
+  nav ul{display:none}
+}
+@page{size:1300px 1838px;margin:0}
+@media print{
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  nav{display:none}
+  .tabs{display:none}
+  .panel{display:block!important;margin-bottom:18px}
+  .panel::before{display:block;font-weight:700;font-size:16px;margin:10px 0 8px}
+  #p1::before{content:"⚙️ 系统类（必须实现）"}#p2::before{content:"🔍 案件查询"}#p3::before{content:"✏️ 案件更新"}#p4::before{content:"📣 推送指令"}#p5::before{content:"💬 消息往来"}
+  section{padding:56px 0}
+  .hero{padding:70px 0 80px}
+  .card,.diagram,.codebox,.step,.lang,.oss div,.err div,.layer,table,tr,.pain .col,.ossbanner,.cta,.tl .it{break-inside:avoid}
+  .sh,h3{break-after:avoid}
+  .card:hover,.lang:hover{transform:none;box-shadow:none}
+  .cta .btn{display:none}
+  .hero h1 span{background:none;-webkit-background-clip:border-box;background-clip:border-box;color:#6fd6f0}
+  .hero .btns{display:none}
+  body{width:1300px}
+  #arch,#message,#start{break-before:page}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a class="logo" href="#top"><i></i>PATNEX · 行业统一标准接口</a>
+    <ul>
+      <li><a href="#why">为什么</a></li>
+      <li><a href="#arch">架构</a></li>
+      <li><a href="#security">安全</a></li>
+      <li><a href="#handshake">对接流程</a></li>
+      <li><a href="#message">消息模型</a></li>
+      <li><a href="#api">接口目录</a></li>
+      <li><a href="#format">报文规范</a></li>
+      <li><a href="#start">快速接入</a></li>
+      <li><a href="#opensource">开源 &amp; 多语言</a></li>
+      <li><a href="#roadmap">版本演进</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- HERO -->
+<header class="hero" id="top">
+  <div class="wrap">
+    <div>
+      <span class="tag">PATNEX · 专利 · 商标 · 行业开放标准 · 完全开源</span>
+      <h1>一套接口，<br><span>连通整个知识产权行业</span></h1>
+      <p class="lead"><b>PATNEX</b>（Patent And Trademark Network Exchange，专利商标网络交换）是《专利及商标行业统一数据通信接口规范》的标准名称，为代理事务所、企业客户、个人客户之间的数据交换提供统一、安全、可扩展的通信标准。一次对接，处处互通。</p>
+      <div class="btns">
+        <a class="btn p" href="#start">立即了解接入</a>
+        <a class="btn g" href="#api">查看接口目录</a>
+      </div>
+      <div class="kpis">
+        <div><b>mTLS</b><span>双向证书认证</span></div>
+        <div><b>4 类</b><span>统一消息类型</span></div>
+        <div><b>100%</b><span>开源透明</span></div>
+        <div><b>6+</b><span>编程语言 SDK</span></div>
+      </div>
+    </div>
+    <!-- hero illustration -->
+    <svg viewBox="0 0 460 400" width="460" aria-label="网络示意图">
+      <defs>
+        <linearGradient id="hg" x1="0" x2="1"><stop offset="0" stop-color="#3f7bff"/><stop offset="1" stop-color="#00d1bf"/></linearGradient>
+        <filter id="gl"><feGaussianBlur stdDeviation="6"/></filter>
+      </defs>
+      <g stroke="url(#hg)" stroke-width="2" fill="none" opacity=".75">
+        <line x1="230" y1="200" x2="90" y2="80"/><line x1="230" y1="200" x2="380" y2="80"/>
+        <line x1="230" y1="200" x2="70" y2="290"/><line x1="230" y1="200" x2="390" y2="300"/>
+        <line x1="230" y1="200" x2="230" y2="360"/>
+        <line x1="90" y1="80" x2="380" y2="80" stroke-dasharray="4 6"/>
+        <line x1="70" y1="290" x2="230" y2="360" stroke-dasharray="4 6"/>
+        <line x1="390" y1="300" x2="230" y2="360" stroke-dasharray="4 6"/>
+      </g>
+      <circle cx="230" cy="200" r="64" fill="#2357ff" opacity=".35" filter="url(#gl)"/>
+      <circle cx="230" cy="200" r="54" fill="#13235a" stroke="url(#hg)" stroke-width="3"/>
+      <text x="230" y="194" fill="#fff" font-size="15" font-weight="700" text-anchor="middle">统一标准</text>
+      <text x="230" y="215" fill="#8fe9dc" font-size="10" text-anchor="middle">HTTPS / Socket / 邮件</text>
+      <g font-size="12" fill="#fff" text-anchor="middle">
+        <g><rect x="40" y="56" width="100" height="48" rx="12" fill="#1a2c66" stroke="#4d7bff"/><text x="90" y="77">代理所</text><text x="90" y="94" fill="#9fb0d0" font-size="10">三友系统</text></g>
+        <g><rect x="330" y="56" width="100" height="48" rx="12" fill="#1a2c66" stroke="#4d7bff"/><text x="380" y="77">代理所</text><text x="380" y="94" fill="#9fb0d0" font-size="10">其他事务所</text></g>
+        <g><rect x="15" y="266" width="110" height="48" rx="12" fill="#0f3a44" stroke="#00b8a9"/><text x="70" y="287">企业客户</text><text x="70" y="304" fill="#9fb0d0" font-size="10">客户端系统</text></g>
+        <g><rect x="335" y="276" width="110" height="48" rx="12" fill="#0f3a44" stroke="#00b8a9"/><text x="390" y="297">企业客户</text><text x="390" y="314" fill="#9fb0d0" font-size="10">客户端系统</text></g>
+        <g><rect x="180" y="336" width="100" height="48" rx="12" fill="#2c235a" stroke="#7b5cff"/><text x="230" y="357">个人客户</text><text x="230" y="374" fill="#9fb0d0" font-size="10">轻量接入</text></g>
+      </g>
+    </svg>
+  </div>
+</header>
+
+<!-- WHY -->
+<section id="why">
+  <div class="wrap">
+    <div class="sh"><small>WHY</small><h2>为什么需要行业统一标准？</h2><p>代理所和客户之间每天都在交换委案、官文、稿件、状态，但各家系统各说各话。统一标准让行业数据能够直接流转。</p></div>
+    <div class="pain">
+      <div class="col bad">
+        <h3>😣 现状</h3>
+        <ul>
+          <li>每对接一家客户或代理所，就要单独开发一套接口</li>
+          <li>官文、稿件靠邮件和人工搬运，容易漏，响应慢</li>
+          <li>数据格式五花八门，字段含义不统一</li>
+          <li>账号密码对接，安全性难以保证</li>
+          <li>接口升级经常把对方的系统搞崩</li>
+          <li>对接程序是闭源黑盒，不敢放进自己的内网</li>
+        </ul>
+      </div>
+      <div class="arrow">➜</div>
+      <div class="col good">
+        <h3>🚀 采用统一标准后</h3>
+        <ul>
+          <li><b>一次接入，全行业互通</b>，新增合作方只需“加好友”</li>
+          <li>委案、官文、稿件、状态<b>实时推送</b>，也可以随时拉取</li>
+          <li>统一报文、统一错误码、统一日志</li>
+          <li><b>mTLS 双向证书</b>，点对点加密，身份互相验证</li>
+          <li>能力协商 + 向下兼容，<b>平滑升级</b></li>
+          <li><b>代码完全开源</b>，没有黑盒；Java / C# / C++ / Python / Go / Rust 多语言 SDK 直接用</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="grid g3" style="margin-top:34px">
+      <div class="card"><div class="ic" style="background:#eaf0ff">🔐</div><h3>绝对安全的通信</h3><p>HTTPS 或 TLS Socket 加密通道，端口可自定义；mTLS 双向证书认证，证书和节点 ID 绑定，不使用账号密码。无法在线直连时，可用签名加密的 ZIP 包通过邮件交换。</p></div>
+      <div class="card"><div class="ic" style="background:#e6f8f6">🔁</div><h3>推送 + 拉取双模式</h3><p>主动推送委案、官文、稿件、状态；也可以按案号拉取案件信息和文件，满足各种业务场景。</p></div>
+      <div class="card"><div class="ic" style="background:#f1edff">🧩</div><h3>统一格式，持续扩展</h3><p>统一信封、接口编码、错误码和日志。扩展字段机制保证新增能力不影响老版本。</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ARCH -->
+<section id="arch" class="alt">
+  <div class="wrap">
+    <div class="sh"><small>ARCHITECTURE</small><h2>总体架构</h2><p>各方的业务系统和数据库保持独立，只通过“统一标准数据接口”这一层安全互通。</p></div>
+    <div class="diagram">
+      <svg viewBox="0 0 1100 510" width="1100">
+        <defs>
+          <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="#8a96b0"/></marker>
+          <marker id="ar2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="#2357ff"/></marker>
+          <linearGradient id="ifg" x1="0" x2="1"><stop offset="0" stop-color="#2357ff"/><stop offset="1" stop-color="#00b8a9"/></linearGradient>
+        </defs>
+        <style>
+          .box{fill:#fff;stroke:#c9d3e6;stroke-width:1.5}
+          .t{font-size:14px;fill:#0f1b33;text-anchor:middle}
+          .ts{font-size:12px;fill:#55627a;text-anchor:middle}
+          .tt{font-size:16px;font-weight:700;fill:#0f1b33}
+          .if{fill:url(#ifg)}
+          .ift{font-size:13px;fill:#fff;font-weight:600;text-anchor:middle}
+          .ln{stroke:#8a96b0;stroke-width:1.5;fill:none}
+          .sec{stroke:#2357ff;stroke-width:3;fill:none;stroke-dasharray:8 6}
+          .lab{font-size:13px;fill:#2357ff;font-weight:700;text-anchor:middle}
+        </style>
+
+        <!-- Sanyou (center top) -->
+        <rect x="370" y="20" width="360" height="250" rx="18" fill="#f4f7ff" stroke="#b9c8f5" stroke-dasharray="6 5"/>
+        <text x="390" y="50" class="tt">三友系统（代理所端）</text>
+        <rect x="400" y="72" width="140" height="42" rx="10" class="box"/><text x="470" y="98" class="t">前台业务 / 页面</text>
+        <rect x="400" y="134" width="140" height="42" rx="10" class="box"/><text x="470" y="160" class="t">后台业务 / 服务</text>
+        <path d="M600,133 a40,10 0 0,0 80,0 v40 a40,10 0 0,1 -80,0z" fill="#fff" stroke="#c9d3e6" stroke-width="1.5"/><ellipse cx="640" cy="133" rx="40" ry="10" fill="#eef2fb" stroke="#c9d3e6" stroke-width="1.5"/><text x="640" y="166" class="t">数据库</text>
+        <rect x="390" y="210" width="320" height="42" rx="10" class="if"/><text x="550" y="236" class="ift">统一标准数据接口</text>
+        <path d="M470,114 V132" class="ln" marker-end="url(#ar)"/>
+        <path d="M600,155 H542" class="ln" marker-end="url(#ar)"/>
+        <path d="M470,210 V178" class="ln" marker-end="url(#ar)"/>
+
+        <!-- Other agencies (bottom left) -->
+        <rect x="20" y="320" width="380" height="180" rx="18" fill="#f2fbfa" stroke="#a9e3dc" stroke-dasharray="6 5"/>
+        <text x="40" y="350" class="tt">其他代理所系统</text>
+        <text x="380" y="350" style="font-size:12px;fill:#55627a;text-anchor:end">其他事务所</text>
+        <rect x="40" y="366" width="340" height="42" rx="10" class="if"/><text x="210" y="392" class="ift">统一标准数据接口</text>
+        <rect x="40" y="436" width="100" height="40" rx="9" class="box"/><text x="90" y="461" class="ts">前台业务</text>
+        <rect x="154" y="436" width="100" height="40" rx="9" class="box"/><text x="204" y="461" class="ts">后台服务</text>
+        <rect x="268" y="436" width="100" height="40" rx="9" class="box"/><text x="318" y="461" class="ts">数据库</text>
+        <path d="M204,436 V410" class="ln" marker-end="url(#ar)"/>
+
+        <!-- Client systems (bottom right) -->
+        <rect x="700" y="320" width="380" height="180" rx="18" fill="#f6f3ff" stroke="#cfc2ff" stroke-dasharray="6 5"/>
+        <text x="720" y="350" class="tt">客户端系统</text>
+        <text x="1060" y="350" style="font-size:12px;fill:#55627a;text-anchor:end">企业客户 / 个人客户</text>
+        <rect x="720" y="366" width="340" height="42" rx="10" class="if"/><text x="890" y="392" class="ift">统一标准数据接口</text>
+        <rect x="720" y="436" width="100" height="40" rx="9" class="box"/><text x="770" y="461" class="ts">前台业务</text>
+        <rect x="834" y="436" width="100" height="40" rx="9" class="box"/><text x="884" y="461" class="ts">后台服务</text>
+        <rect x="948" y="436" width="100" height="40" rx="9" class="box"/><text x="998" y="461" class="ts">数据库</text>
+        <path d="M884,436 V410" class="ln" marker-end="url(#ar)"/>
+
+        <!-- secure links: Sanyou <-> other agencies, Sanyou <-> clients -->
+        <path d="M390,231 C270,231 210,270 210,364" class="sec" marker-start="url(#ar2)" marker-end="url(#ar2)"/>
+        <text x="250" y="262" class="lab" style="text-anchor:end">mTLS · 代理所间交换数据</text>
+        <path d="M710,231 C830,231 890,270 890,364" class="sec" marker-start="url(#ar2)" marker-end="url(#ar2)"/>
+        <text x="850" y="262" class="lab" style="text-anchor:start">mTLS · 与客户交换数据</text>
+        <!-- other agencies <-> clients -->
+        <path d="M382,387 H718" class="sec" marker-start="url(#ar2)" marker-end="url(#ar2)"/>
+        <rect x="440" y="352" width="220" height="24" rx="12" fill="#eaf0ff"/><text x="550" y="369" class="lab">mTLS · 代理所与客户交换数据</text>
+      </svg>
+    </div>
+    <p class="caption">图 1 · 部署关系图：三友系统（代理所端）、其他代理所系统、客户端系统都通过统一标准数据接口两两互通，在线时点对点直连，也可通过邮件交换加密 ZIP；每个节点同时是服务端（监听）和客户端（请求）</p>
+
+    <h3 style="margin:56px 0 18px;font-size:22px;text-align:center">对接工具分层设计</h3>
+    <div class="layers">
+      <div class="layer l1"><div class="ln">上层 · 业务层<small>各方自有系统，不在规范范围内</small></div>
+        <div class="lc"><span class="chip">案件管理</span><span class="chip">流程管理</span><span class="chip">客户门户</span><span class="chip">通过 SDK + 回调接入</span></div></div>
+      <div class="layer l2"><div class="ln">中层 · 对接管理<small>本机 / 好友 / 收发消息</small></div>
+        <div class="lc"><span class="chip">自签新证书</span><span class="chip">本机信息（地址 / 端口 / 唯一 ID）</span><span class="chip">添加 / 删除好友</span><span class="chip">通知换证 / 接受换证</span><span class="chip">双向权限设置</span><span class="chip">发送消息</span><span class="chip">接收消息 + 回调</span></div></div>
+      <div class="layer l3"><div class="ln">底层 · 通信内核<small>安全收发的基础能力</small></div>
+        <div class="lc"><span class="chip">HTTPS / Socket（端口自定义）</span><span class="chip">邮件方式：加密 ZIP 打包 / 导入</span><span class="chip">mTLS 双向证书认证</span><span class="chip">统一 JSON 信封 + 附件</span><span class="chip">本机证书 / 好友证书管理</span><span class="chip">请求（地址、证书、消息 ID、类型）</span><span class="chip">监听（回调、好友 ID、类型、内容）</span><span class="chip">本地数据库</span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- SECURITY -->
+<section id="security">
+  <div class="wrap">
+    <div class="sh"><small>SECURITY</small><h2>安全设计</h2><p>不使用账号密码，用证书确认身份；只开放授权过的接口；整个证书生命周期都可以管理。</p></div>
+    <div class="grid g4">
+      <div class="card"><div class="ic" style="background:#eaf0ff">🪪</div><h3>证书即身份</h3><p>每个节点自签本机证书，证书和本机唯一 ID 绑定；证书和报文里的 from 不一致时直接拒绝。</p></div>
+      <div class="card"><div class="ic" style="background:#e6f8f6">🤝</div><h3>双向认证</h3><p>服务端验证客户端，客户端也验证服务端，防止中间人攻击和冒充。</p></div>
+      <div class="card"><div class="ic" style="background:#fff3e3">🎚️</div><h3>细粒度授权</h3><p>“我方提供权限”和“对方提供权限”分开设置，按接口粒度控制访问。</p></div>
+      <div class="card"><div class="ic" style="background:#ffecec">♻️</div><h3>证书生命周期</h3><p>到期前推送新证书自动换证；证书泄露时立即撤销，并通知所有好友。</p></div>
+    </div>
+    <div class="grid g2" style="margin-top:22px">
+      <div class="card"><h3>🔑 证书管理能力</h3><ul><li>本机证书：自签新证书、获取本机证书</li><li>好友证书：获取列表、获取 / 添加 / 删除</li><li>换证：<code>system.cert.renew</code> 主动推送新证书</li><li>撤销：泄露或失效时立即吊销</li></ul></div>
+      <div class="card"><h3>🛡️ 数据保护</h3><ul><li>隐私合规：符合适用的数据保护法规</li><li>敏感信息（个人数据、商业秘密）特殊保护</li><li>日志不记录 payload 原文</li><li>最小授权原则，按需开放</li></ul></div>
+    </div>
+
+    <h3 style="margin:50px 0 10px;font-size:22px;text-align:center">技术选型：HTTPS、私有 Socket、邮件三种方式，按需选择</h3>
+    <p class="caption" style="margin:0 0 20px">有的企业只放行 HTTPS，也有很多企业不开放 443、只能分配自定义端口。还有些参与方无法开放任何入站端口，只能通过邮件交换数据。所以三种方式都支持：输入的标准数据和业务层完全一致，官方 SDK 全部实现。</p>
+    <table>
+      <tr><th style="width:18%">对比项</th><th>🌐 HTTPS 绑定</th><th>🔌 Socket 绑定（私有协议）</th><th>✉️ 邮件方式（加密 ZIP）</th></tr>
+      <tr><td>安全性</td><td>TLS + mTLS 双向认证</td><td>TLS + mTLS 双向认证（相同）</td><td>数据包证书签名 + 端到端加密</td></tr>
+      <tr><td>端口</td><td>自定义（443、8443 或任意端口）</td><td>自定义</td><td>不需要监听端口</td></tr>
+      <tr><td>适合的环境</td><td>已有 Nginx、API 网关、WAF 的企业</td><td>不开放 443 或不允许 HTTP 服务的企业</td><td>无法开放入站端口，或只能通过邮箱交换数据</td></tr>
+      <tr><td>推送方式</td><td>调用对方的 HTTPS 接口（类似 Webhook）</td><td>长连接直接发送消息帧，全双工</td><td>SDK 生成 ZIP，业务方作为邮件附件发送</td></tr>
+      <tr><td>大附件</td><td>multipart 上传 + Range 断点续传</td><td>分帧传输 + system.file.get 分片续传</td><td>受邮件大小限制，默认 20MB</td></tr>
+      <tr><td>调试</td><td>Postman、curl 等标准工具</td><td>官方 SDK 自带调试工具和日志</td><td>查看明文 manifest，SDK 校验导入</td></tr>
+      <tr><td>业务层</td><td colspan="3" style="text-align:center"><b>完全一致：同一套消息信封、接口、错误码、证书和权限</b></td></tr>
+    </table>
+  </div>
+</section>
+
+<!-- HANDSHAKE -->
+<section id="handshake" class="alt">
+  <div class="wrap">
+    <div class="sh"><small>ONBOARDING</small><h2>首次对接：像“加好友”一样简单</h2><p>一次性链接 + 密钥完成证书互换，mTLS 实连测试通过后对接成功。只用邮件方式时，通过交换加密 ZIP 完成同样的流程。链接和密钥用完立即失效。</p></div>
+    <div class="diagram">
+      <svg viewBox="0 0 1000 640" width="1000">
+        <defs>
+          <marker id="sa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="#2357ff"/></marker>
+          <marker id="sb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="#00a596"/></marker>
+          <marker id="sg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0L10,5L0,10z" fill="#9aa6be"/></marker>
+        </defs>
+        <style>
+          .hd{font-size:16px;font-weight:700;fill:#fff;text-anchor:middle}
+          .nd{fill:#fff;stroke:#c9d3e6;stroke-width:1.5}
+          .nt{font-size:13px;fill:#0f1b33;text-anchor:middle}
+          .ns{font-size:11.5px;fill:#6a7690;text-anchor:middle}
+          .life{stroke:#d5dcea;stroke-width:2;stroke-dasharray:4 6}
+          .ma{stroke:#2357ff;stroke-width:2;fill:none}
+          .mb{stroke:#00a596;stroke-width:2;fill:none}
+          .ml{font-size:12.5px;font-weight:600;text-anchor:middle}
+          .num{font-size:11px;fill:#fff;font-weight:700;text-anchor:middle}
+          .vg{stroke:#9aa6be;stroke-width:1.5;fill:none}
+        </style>
+        <!-- headers -->
+        <rect x="80" y="10" width="260" height="44" rx="12" fill="#2357ff"/><text x="210" y="38" class="hd">A 方客户端（发起方）</text>
+        <rect x="660" y="10" width="260" height="44" rx="12" fill="#00a596"/><text x="790" y="38" class="hd">B 方客户端（接受方）</text>
+        <line x1="210" y1="54" x2="210" y2="630" class="life"/>
+        <line x1="790" y1="54" x2="790" y2="630" class="life"/>
+
+        <!-- A steps -->
+        <rect x="100" y="72" width="220" height="40" rx="10" class="nd"/><text x="210" y="97" class="nt">① 创建新的对接好友</text>
+        <rect x="100" y="128" width="220" height="50" rx="10" class="nd"/><text x="210" y="149" class="nt">② 完善好友信息并保存</text><text x="210" y="167" class="ns">名称、类型、对接权限</text>
+        <rect x="100" y="194" width="220" height="50" rx="10" fill="#eaf0ff" stroke="#2357ff" stroke-width="1.5"/><text x="210" y="215" class="nt">③ 生成对接链接 + 密钥</text><text x="210" y="233" class="ns">一一对应 · 成功后失效</text>
+        <path d="M210,112 V128" class="vg" marker-end="url(#sg)"/><path d="M210,178 V194" class="vg" marker-end="url(#sg)"/>
+
+        <!-- B steps -->
+        <rect x="680" y="72" width="220" height="40" rx="10" class="nd"/><text x="790" y="97" class="nt">① 创建新的对接好友</text>
+        <rect x="680" y="128" width="220" height="50" rx="10" class="nd"/><text x="790" y="149" class="nt">② 完善好友信息并保存</text><text x="790" y="167" class="ns">名称、类型、对接权限</text>
+        <path d="M790,112 V128" class="vg" marker-end="url(#sg)"/>
+
+        <!-- link & key -->
+        <path d="M320,262 H680" class="ma" stroke-dasharray="7 5" marker-end="url(#sa)"/>
+        <text x="500" y="254" class="ml" style="fill:#2357ff">链接和密钥发送给好友（线下 / 安全渠道）</text>
+        <rect x="680" y="276" width="220" height="40" rx="10" class="nd"/><text x="790" y="301" class="nt">④ 导入链接和密钥</text>
+        <path d="M790,178 V276" class="vg" marker-end="url(#sg)"/>
+        <rect x="680" y="332" width="220" height="40" rx="10" class="nd"/><text x="790" y="357" class="nt">⑤ 密钥加密数据 + B 证书</text>
+        <path d="M790,316 V332" class="vg" marker-end="url(#sg)"/>
+
+        <path d="M680,390 H320" class="mb" marker-end="url(#sb)"/>
+        <text x="500" y="382" class="ml" style="fill:#00a596">加密后调用对接链接</text>
+        <rect x="100" y="400" width="220" height="40" rx="10" class="nd"/><text x="210" y="425" class="nt">⑥ 解密验证，保存 B 证书</text>
+        <rect x="100" y="456" width="220" height="40" rx="10" class="nd"/><text x="210" y="481" class="nt">⑦ 密钥加密数据 + A 证书</text>
+        <path d="M210,440 V456" class="vg" marker-end="url(#sg)"/>
+
+        <path d="M320,512 H680" class="ma" marker-end="url(#sa)"/>
+        <text x="500" y="504" class="ml" style="fill:#2357ff">加密响应返回</text>
+        <rect x="680" y="500" width="220" height="50" rx="10" class="nd"/><text x="790" y="521" class="nt">⑧ 解密验证，保存 A 证书</text><text x="790" y="539" class="ns">证书互换完成</text>
+
+        <!-- mTLS test -->
+        <rect x="330" y="560" width="340" height="34" rx="17" fill="#fff3e3" stroke="#ff8a00"/>
+        <text x="500" y="582" class="ml" style="fill:#b35f00">⑨ 建立 mTLS 连接，测试双方证书</text>
+        <path d="M680,577 H672" class="mb"/><path d="M320,577 H328" class="ma"/>
+        <rect x="120" y="600" width="180" height="32" rx="16" fill="#2357ff"/><text x="210" y="621" class="hd" style="font-size:14px">⑩ 对接成功 ✓</text>
+        <rect x="700" y="600" width="180" height="32" rx="16" fill="#00a596"/><text x="790" y="621" class="hd" style="font-size:14px">⑩ 对接成功 ✓</text>
+      </svg>
+    </div>
+    <p class="caption">图 2 · 首次对接交换证书时序图（来源：首次换证流程）</p>
+  </div>
+</section>
+
+<!-- MESSAGE -->
+<section id="message">
+  <div class="wrap">
+    <div class="sh"><small>MESSAGE MODEL</small><h2>统一消息模型：4 类消息，覆盖所有场景</h2><p>所有交互都归入四种消息类型，接收端按类型路由，再通过回调交给业务层。</p></div>
+    <div class="grid g4 mt">
+      <div class="card" style="border-top-color:var(--brand)"><code>notify</code><h3>📣 通知类</h3><p>单向告知，对方只需回确收。</p><ul><li>状态更新推送</li><li>官文到达</li><li>委案 / 弃案指示</li></ul></div>
+      <div class="card" style="border-top-color:var(--brand2)"><code>message</code><h3>💬 消息类</h3><p>人和人之间的沟通。</p><ul><li>发送信息（富文本 + 文件）</li><li>回复信息（富文本 + 文件）</li></ul></div>
+      <div class="card" style="border-top-color:var(--warn)"><code>request</code><h3>🔍 请求类</h3><p>需要对方返回数据或执行操作。</p><ul><li>按案号查询案件</li><li>获取官文 / 递交文件</li><li>更新代理人、申请人等</li></ul></div>
+      <div class="card" style="border-top-color:var(--pur)"><code>system</code><h3>⚙️ 系统类</h3><p>协议和连接本身的管理。</p><ul><li>可用接口 / 版本协商</li><li>基本信息、可对接权限</li><li>换证、心跳</li></ul></div>
+    </div>
+
+    <div class="diagram" style="margin-top:30px">
+      <svg viewBox="0 0 1060 230" width="1060">
+        <defs><marker id="fa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0L10,5L0,10z" fill="#2357ff"/></marker></defs>
+        <style>.fb{fill:#fff;stroke:#c9d3e6;stroke-width:1.5}.ft{font-size:14px;fill:#0f1b33;text-anchor:middle;font-weight:600}.fs{font-size:11.5px;fill:#6a7690;text-anchor:middle}.fl{stroke:#2357ff;stroke-width:2;fill:none}</style>
+        <rect x="10" y="70" width="140" height="70" rx="12" class="fb"/><text x="80" y="100" class="ft">A 方业务系统</text><text x="80" y="120" class="fs">调用 SDK 发送</text>
+        <rect x="176" y="70" width="178" height="70" rx="12" fill="#eaf0ff" stroke="#2357ff"/><text x="265" y="100" class="ft">封装统一信封</text><text x="265" y="120" class="fs">msg_id · category · action</text>
+        <rect x="380" y="60" width="180" height="90" rx="14" fill="#0d1733"/><text x="470" y="98" class="ft" style="fill:#fff">mTLS 加密通道</text><text x="470" y="120" class="fs" style="fill:#8fe9dc">HTTPS / Socket · JSON</text>
+        <rect x="600" y="70" width="150" height="70" rx="12" fill="#e6f8f6" stroke="#00a596"/><text x="675" y="98" class="ft">B 方验证</text><text x="675" y="118" class="fs">证书 → 权限 → 格式</text>
+        <rect x="790" y="20" width="110" height="40" rx="10" class="fb"/><text x="845" y="45" class="fs" style="font-size:12.5px;fill:#2357ff">notify</text>
+        <rect x="790" y="70" width="110" height="40" rx="10" class="fb"/><text x="845" y="95" class="fs" style="font-size:12.5px;fill:#00a596">message</text>
+        <rect x="790" y="120" width="110" height="40" rx="10" class="fb"/><text x="845" y="145" class="fs" style="font-size:12.5px;fill:#ff8a00">request</text>
+        <rect x="790" y="170" width="110" height="40" rx="10" class="fb"/><text x="845" y="195" class="fs" style="font-size:12.5px;fill:#7b5cff">system</text>
+        <rect x="930" y="70" width="120" height="70" rx="12" class="fb"/><text x="990" y="100" class="ft">B 方业务回调</text><text x="990" y="120" class="fs">返回确收 / 数据</text>
+        <path d="M150,105 H174" class="fl" marker-end="url(#fa)"/><path d="M354,105 H378" class="fl" marker-end="url(#fa)"/><path d="M560,105 H598" class="fl" marker-end="url(#fa)"/>
+        <path d="M750,105 L788,40 M750,105 L788,90 M750,105 L788,140 M750,105 L788,190" class="fl" stroke-width="1.5"/>
+        <path d="M900,40 L928,95 M900,90 L928,100 M900,140 L928,110 M900,190 L928,115" class="fl" stroke-width="1.5" opacity=".5"/>
+      </svg>
+    </div>
+    <p class="caption">图 3 · 消息流转：发送 → 封装 → 加密传输 → 验证 → 按类型路由 → 业务回调</p>
+  </div>
+</section>
+
+<!-- API -->
+<section id="api" class="alt">
+  <div class="wrap">
+    <div class="sh"><small>API CATALOG</small><h2>标准接口目录</h2><p>系统类接口必须实现，业务接口按需选择实现，通过 <code>system.capabilities</code> 告诉对方本方支持哪些。</p></div>
+    <div class="tabs">
+      <button class="on" data-t="p1">⚙️ 系统类</button>
+      <button data-t="p2">🔍 案件查询</button>
+      <button data-t="p3">✏️ 案件更新</button>
+      <button data-t="p4">📣 推送指令</button>
+      <button data-t="p5">💬 消息往来</button>
+    </div>
+    <div class="panel on" id="p1"><table>
+      <tr><th>接口编码</th><th>名称</th><th>请求参数</th><th>返回</th><th>属性</th></tr>
+      <tr><td><code>system.capabilities</code></td><td>可用接口</td><td>—</td><td>本方提供的接口列表、接口版本</td><td><span class="badge must">必须</span></td></tr>
+      <tr><td><code>system.info</code></td><td>获取基本信息</td><td>—</td><td>企业名称、唯一 ID</td><td><span class="badge must">必须</span></td></tr>
+      <tr><td><code>system.permissions</code></td><td>可对接权限</td><td>—</td><td>对方给我方开放的权限</td><td><span class="badge must">必须</span></td></tr>
+      <tr><td><code>system.cert.renew</code></td><td>更换证书</td><td>新证书、生效时间</td><td>确收</td><td><span class="badge must">必须</span></td></tr>
+      <tr><td><code>system.ping</code></td><td>心跳 / 连通测试</td><td>—</td><td>pong</td><td><span class="badge must">必须</span></td></tr>
+      <tr><td><code>system.onboard</code></td><td>首次对接（Socket 绑定）</td><td>一次性 token、加密的对接数据和证书</td><td>加密的对方数据和证书</td><td><span class="badge must">启用 Socket 时必须</span></td></tr>
+      <tr><td><code>system.file.get</code></td><td>分片下载大附件（Socket 绑定）</td><td>file_id、offset、length</td><td>文件分片</td><td><span class="badge must">启用 Socket 时必须</span></td></tr>
+    </table></div>
+    <div class="panel" id="p2"><table>
+      <tr><th>接口编码</th><th>名称</th><th>请求参数</th><th>返回</th><th>属性</th></tr>
+      <tr><td><code>case.info.get</code></td><td>请求案件信息</td><td>案号</td><td>案件全部信息</td><td><span class="badge opt">可选</span></td></tr>
+      <tr><td><code>case.status.get</code></td><td>获取案件基本状态</td><td>案号</td><td>状态</td><td><span class="badge opt">可选</span></td></tr>
+      <tr><td><code>case.agent.get</code></td><td>获取案件代理人</td><td>案号</td><td>代理人信息</td><td><span class="badge opt">可选</span></td></tr>
+      <tr><td><code>case.docs.official.get</code></td><td>获取案件官方文件</td><td>案号</td><td>官文列表 + 附件</td><td><span class="badge opt">可选</span></td></tr>
+      <tr><td><code>case.docs.filed.get</code></td><td>获取案件递交文件</td><td>案号</td><td>递交文件列表 + 附件</td><td><span class="badge opt">可选</span></td></tr>
+    </table></div>
+    <div class="panel" id="p3"><table>
+      <tr><th>接口编码</th><th>名称</th><th>请求参数</th><th>属性</th></tr>
+      <tr><td><code>case.info.push</code></td><td>推送案件信息</td><td>全部信息或增量信息 → 返回确收</td><td><span class="badge opt">可选</span></td></tr>
+      <tr><td><code>case.agent.update</code></td><td>更改代理人</td><td>案号、代理人</td><td><span class="badge opt">可选</span></td></tr>
+      <tr><td><code>case.applicant.update</code></td><td>更改申请人</td><td>案号、申请人</td><td><span class="badge opt">可选</span></td></tr>
+      <tr><td><code>case.requirement.update</code></td><td>更改作业要求</td><td>案号、作业要求</td><td><span class="badge opt">可选</span></td></tr>
+      <tr><td><code>case.inventor.update</code></td><td>更改发明人</td><td>案号、发明人</td><td><span class="badge opt">可选</span></td></tr>
+      <tr><td><code>case.status.update</code></td><td>更改案件状态</td><td>案号、状态</td><td><span class="badge opt">可选</span></td></tr>
+    </table></div>
+    <div class="panel" id="p4"><table>
+      <tr><th>接口编码</th><th>名称</th><th>说明</th><th>属性</th></tr>
+      <tr><td><code>push.official_doc</code></td><td>官文推送</td><td>推送官方文件和附件</td><td><span class="badge opt">可选</span></td></tr>
+      <tr><td><code>push.case.entrust</code></td><td>委案推送</td><td>委托新案件</td><td><span class="badge opt">可选</span></td></tr>
+      <tr><td><code>push.case.abandon</code></td><td>弃案推送</td><td>放弃案件指示</td><td><span class="badge opt">可选</span></td></tr>
+      <tr><td><code>push.draft</code></td><td>稿件推送</td><td>推送稿件，供审阅或确认</td><td><span class="badge opt">可选</span></td></tr>
+      <tr><td><code>push.status</code></td><td>状态更新推送</td><td>案件状态变化</td><td><span class="badge opt">可选</span></td></tr>
+      <tr><td><code>push.file</code></td><td>文件推送</td><td>通用文件推送</td><td><span class="badge opt">可选</span></td></tr>
+      <tr><td><code>push.instruction</code></td><td>其他指示推送</td><td>其他业务指示</td><td><span class="badge opt">可选</span></td></tr>
+      <tr><td><code>notify.general</code></td><td>通知推送</td><td>把我方的一些信息通知到对方</td><td><span class="badge opt">可选</span></td></tr>
+    </table></div>
+    <div class="panel" id="p5"><table>
+      <tr><th>接口编码</th><th>名称</th><th>内容</th><th>属性</th></tr>
+      <tr><td><code>message.send</code></td><td>发送信息</td><td>富文本 + 文件</td><td><span class="badge opt">可选</span></td></tr>
+      <tr><td><code>message.reply</code></td><td>回复信息</td><td>富文本 + 文件，reply_to 指向原消息</td><td><span class="badge opt">可选</span></td></tr>
+    </table></div>
+    <div class="note">ℹ️ 接口编码是整理阶段的建议命名，正式发布前需要评审确认；接口内容来自 0.0.1 接口清单和后续设计稿。</div>
+
+    <h3 style="margin:50px 0 18px;font-size:22px;text-align:center">双向权限模型</h3>
+    <div class="grid g3">
+      <div class="card"><div class="ic" style="background:#eaf0ff">🏢</div><h3>代理所</h3><p>案件查询与更新、官文 / 稿件推送、委案 / 弃案、消息往来等全部业务接口。</p></div>
+      <div class="card"><div class="ic" style="background:#e6f8f6">🏭</div><h3>企业客户</h3><p>案件查询、接收推送、委案 / 弃案指示、消息往来。</p></div>
+      <div class="card"><div class="ic" style="background:#f1edff">👤</div><h3>个人客户</h3><p>案件查询、接收推送、消息往来。</p></div>
+    </div>
+    <p class="caption" style="margin-top:16px">“我方提供权限”由我方设置；“对方提供权限”在对接成功后获取。两者独立，按接口粒度细分。</p>
+  </div>
+</section>
+
+<!-- FORMAT -->
+<section id="format">
+  <div class="wrap">
+    <div class="sh"><small>FORMAT</small><h2>统一报文规范</h2><p>HTTPS、Socket 和邮件方式使用同一个 JSON 信封。信封字段统一，扩展字段 <code>ext</code> 保证向下兼容。</p></div>
+    <div class="grid g2">
+      <div class="codebox"><span class="t">请求示例 · case.info.get</span><pre>{
+  <span class="k">"spec"</span>: <span class="s">"1.0"</span>,
+  <span class="k">"msg_id"</span>: <span class="s">"8f6c2b1e-7c1a-4d0a-9f7b-2a1d3c4e5f60"</span>,
+  <span class="k">"reply_to"</span>: <span class="n">null</span>,
+  <span class="k">"category"</span>: <span class="s">"request"</span>,
+  <span class="k">"action"</span>: <span class="s">"case.info.get"</span>,
+  <span class="k">"from"</span>: <span class="s">"NODE-A-UUID"</span>,
+  <span class="k">"to"</span>: <span class="s">"NODE-B-UUID"</span>,
+  <span class="k">"timestamp"</span>: <span class="s">"2026-11-09T10:00:00+08:00"</span>,
+  <span class="k">"payload"</span>: { <span class="k">"case_no"</span>: <span class="s">"SY2026-00123"</span> },
+  <span class="k">"attachments"</span>: [],
+  <span class="k">"ext"</span>: {}  <span class="c">// 不认识的字段必须忽略</span>
+}</pre></div>
+      <div class="codebox"><span class="t">应答示例</span><pre>{
+  <span class="k">"spec"</span>: <span class="s">"1.0"</span>,
+  <span class="k">"msg_id"</span>: <span class="s">"b21d...e9"</span>,
+  <span class="k">"reply_to"</span>: <span class="s">"8f6c2b1e-...-2a1d3c4e5f60"</span>,
+  <span class="k">"category"</span>: <span class="s">"system"</span>,
+  <span class="k">"action"</span>: <span class="s">"ack"</span>,
+  <span class="k">"code"</span>: <span class="n">0</span>,
+  <span class="k">"message"</span>: <span class="s">"OK"</span>,
+  <span class="k">"payload"</span>: {
+    <span class="k">"case_no"</span>: <span class="s">"SY2026-00123"</span>,
+    <span class="k">"status"</span>: <span class="s">"实审中"</span>,
+    <span class="k">"agent"</span>: <span class="s">"张三"</span>
+  }
+}</pre></div>
+    </div>
+
+    <h3 style="margin:46px 0 18px;font-size:22px;text-align:center">🌐 HTTPS 绑定：只有 3 个端点（端口自定义）</h3>
+    <table>
+      <tr><th>方法 &amp; 路径</th><th>用途</th><th>认证</th></tr>
+      <tr><td><code>POST /patnex/v1/messages</code></td><td><b>统一消息入口</b>：4 类消息都发到这里，按信封里的 action 路由。无附件时用 application/json，有附件时用 multipart/form-data</td><td><span class="badge must">mTLS</span></td></tr>
+      <tr><td><code>GET /patnex/v1/files/{file_id}</code></td><td>大附件下载，支持 Range 断点续传</td><td><span class="badge must">mTLS</span></td></tr>
+      <tr><td><code>POST /patnex/v1/onboard/{token}</code></td><td><b>首次对接专用</b>：交换证书，数据由一次性密钥加密，用一次后失效</td><td><span class="badge opt">服务端 TLS + 一次性密钥</span></td></tr>
+    </table>
+
+    <div class="diagram" style="margin-top:22px">
+      <svg viewBox="0 0 1000 150" width="1000">
+        <style>.fr{font-size:13px;fill:#fff;text-anchor:middle;font-weight:600}.frs{font-size:11px;fill:#d6e2ff;text-anchor:middle}</style>
+        <rect x="0" y="20" width="230" height="80" rx="10" fill="#0d1733"/><text x="115" y="52" class="fr">TLS 1.3 + mTLS</text><text x="115" y="72" class="frs">双方证书互验 · 证书 ID = 节点 ID</text>
+        <rect x="240" y="20" width="230" height="80" rx="10" fill="#2357ff"/><text x="355" y="52" class="fr">POST /patnex/v1/messages</text><text x="355" y="72" class="frs">multipart/form-data</text>
+        <rect x="480" y="20" width="250" height="80" rx="10" fill="#0aa596"/><text x="605" y="52" class="fr">part: envelope（JSON 信封）</text><text x="605" y="72" class="frs">msg_id / category / action / payload …</text>
+        <rect x="740" y="20" width="260" height="80" rx="10" fill="#7b5cff"/><text x="870" y="52" class="fr">part: f1, f2 …（附件）</text><text x="870" y="72" class="frs">名称对应 attachments[].id</text>
+        <text x="500" y="130" style="font-size:12px;fill:#55627a;text-anchor:middle">HTTP 200 + 应答信封（看 code 判断业务结果） · 400 报文错误 · 401/403 身份校验失败 · 413 附件过大 · 429 限流</text>
+      </svg>
+    </div>
+    <p class="caption">图 4 · HTTPS 绑定：一次带附件的消息请求结构（建议）</p>
+
+    <h3 style="margin:46px 0 18px;font-size:22px;text-align:center">🔌 Socket 绑定：长度前缀分帧（端口自定义）</h3>
+    <div class="diagram">
+      <svg viewBox="0 0 1000 150" width="1000">
+        <style>.fr2{font-size:13px;fill:#fff;text-anchor:middle;font-weight:600}.frs2{font-size:11px;fill:#d6e2ff;text-anchor:middle}</style>
+        <rect x="0" y="20" width="90" height="70" fill="#7b5cff"/><text x="45" y="52" class="fr2">Magic</text><text x="45" y="70" class="frs2">2B</text>
+        <rect x="90" y="20" width="80" height="70" fill="#6a4ef0"/><text x="130" y="52" class="fr2">Ver</text><text x="130" y="70" class="frs2">1B</text>
+        <rect x="170" y="20" width="120" height="70" fill="#2357ff"/><text x="230" y="52" class="fr2">HeaderLen</text><text x="230" y="70" class="frs2">4B</text>
+        <rect x="290" y="20" width="120" height="70" fill="#1a45d6"/><text x="350" y="52" class="fr2">BodyLen</text><text x="350" y="70" class="frs2">8B</text>
+        <rect x="410" y="20" width="290" height="70" fill="#0aa596"/><text x="555" y="52" class="fr2">Header · JSON 信封</text><text x="555" y="70" class="frs2">与 HTTPS 绑定完全相同</text>
+        <rect x="700" y="20" width="300" height="70" fill="#0d1733"/><text x="850" y="52" class="fr2">Body · 附件二进制</text><text x="850" y="70" class="frs2">按 attachments[] 顺序拼接</text>
+        <text x="500" y="125" style="font-size:12px;fill:#55627a;text-anchor:middle">msg_id / reply_to 关联请求和应答 · system.ping 心跳 · system.onboard 首次对接 · system.file.get 大附件分片续传</text>
+      </svg>
+    </div>
+    <p class="caption">图 5 · Socket 绑定：TCP + TLS（mTLS）连接上的消息帧格式（建议）</p>
+
+    <div id="email-package">
+    <h3 style="margin:46px 0 10px;font-size:22px;text-align:center">✉️ 邮件方式：同样的数据，输出加密 ZIP 包</h3>
+    <p class="caption" style="margin:0 0 20px">输入和 HTTPS、Socket 完全相同。SDK 不发邮件，只负责加密打包和导入校验，ZIP 由业务系统或人工作为邮件附件收发。</p>
+    <div class="diagram">
+      <svg viewBox="0 0 1040 330" width="1040" role="img" aria-label="邮件方式加密 ZIP 数据流">
+        <defs><marker id="ep" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#2357ff"/></marker></defs>
+        <style>.eb{fill:#fff;stroke:#c9d3e6;stroke-width:1.5}.et{font-size:14px;font-weight:700;fill:#0f1b33;text-anchor:middle}.es{font-size:11.5px;fill:#6a7690;text-anchor:middle}.ea{stroke:#2357ff;stroke-width:2;fill:none}.ez{font-size:13px;font-weight:700;text-anchor:middle}</style>
+        <text x="20" y="27" style="font-size:13px;font-weight:700;fill:#2357ff">发送方</text>
+        <rect x="20" y="40" width="170" height="66" rx="12" class="eb"/><text x="105" y="68" class="et">标准数据</text><text x="105" y="88" class="es">好友 ID、类型、内容 + 附件</text>
+        <rect x="240" y="40" width="170" height="66" rx="12" fill="#eaf0ff" stroke="#2357ff" stroke-width="1.5"/><text x="325" y="68" class="et">SDK 加密打包</text><text x="325" y="88" class="es">加密 · 哈希 · 签名</text>
+        <rect x="460" y="20" width="240" height="106" rx="12" fill="#0d1733"/><text x="580" y="44" class="ez" style="fill:#fff">PATNEX-&lt;编码ID&gt;.zip</text><text x="580" y="68" class="es" style="fill:#8fe9dc">manifest.json · 明文信息 + 哈希</text><text x="580" y="89" class="es" style="fill:#8fe9dc">manifest.sig · 发送方签名</text><text x="580" y="110" class="es" style="fill:#ffcb6b">payload.enc · 加密的标准数据</text>
+        <rect x="750" y="40" width="270" height="66" rx="12" class="eb"/><text x="885" y="68" class="et">业务方发送邮件</text><text x="885" y="88" class="es">ZIP 作为附件，不由 SDK 发送</text>
+        <path d="M190,73 H238" class="ea" marker-end="url(#ep)"/><path d="M410,73 H458" class="ea" marker-end="url(#ep)"/><path d="M700,73 H748" class="ea" marker-end="url(#ep)"/>
+        <path d="M885,106 V198" class="ea" marker-end="url(#ep)"/>
+        <text x="20" y="187" style="font-size:13px;font-weight:700;fill:#00a596">接收方</text>
+        <rect x="750" y="200" width="270" height="66" rx="12" class="eb"/><text x="885" y="228" class="et">业务方取得附件</text><text x="885" y="248" class="es">把 ZIP 导入 SDK</text>
+        <rect x="460" y="200" width="240" height="66" rx="12" fill="#e6f8f6" stroke="#00a596" stroke-width="1.5"/><text x="580" y="228" class="et">SDK 校验并解密</text><text x="580" y="248" class="es">结构 → 签名 → 哈希 → 解密 → 权限</text>
+        <rect x="240" y="200" width="170" height="66" rx="12" class="eb"/><text x="325" y="228" class="et">标准数据</text><text x="325" y="248" class="es">与在线传输相同</text>
+        <rect x="20" y="200" width="170" height="66" rx="12" class="eb"/><text x="105" y="228" class="et">业务回调</text><text x="105" y="248" class="es">返回确收 ZIP</text>
+        <path d="M750,233 H702" class="ea" marker-end="url(#ep)"/><path d="M460,233 H412" class="ea" marker-end="url(#ep)"/><path d="M240,233 H192" class="ea" marker-end="url(#ep)"/>
+        <text x="520" y="304" class="es" style="font-size:12.5px">明文只放基本信息和哈希校验码，案号、申请人、附件名等业务内容全部在 payload.enc 中</text>
+      </svg>
+    </div>
+    <p class="caption">邮件方式：标准数据 → 加密 ZIP → 邮件附件 → 导入 SDK → 标准数据（建议）</p>
+    <table style="margin-top:22px">
+      <tr><th style="width:24%">ZIP 内文件</th><th style="width:12%">是否加密</th><th>内容</th></tr>
+      <tr><td><code>manifest.json</code></td><td>明文</td><td>格式版本、msg_id、收发方节点 ID 和名称、时间、密文大小、SHA-256 哈希校验码、证书指纹</td></tr>
+      <tr><td><code>manifest.sig</code></td><td>明文</td><td>发送方对 manifest.json 的数字签名，同时保护明文信息和密文哈希</td></tr>
+      <tr><td><code>payload.enc</code></td><td><span class="badge must">加密</span></td><td>完整标准数据（信封 + 附件）。AES-256-GCM 加密，数据密钥只有接收方私钥能解开</td></tr>
+    </table>
+    <table style="margin-top:22px">
+      <tr><th style="width:24%">识别项</th><th style="width:38%">格式</th><th>说明</th></tr>
+      <tr><td>邮件主题</td><td><code>[PATNEX] 委案 ACME-2026-0231</code></td><td>机器只认 [PATNEX]，业务标签和案号可选，只给人看</td></tr>
+      <tr><td>未来变体</td><td><code>[PATNEX:GM]</code></td><td>冒号后预留给已登记的变体，GM 仅为示例</td></tr>
+      <tr><td>附件名</td><td><code>PATNEX-K7Q2M9XA.zip</code></td><td>PATNEX 加任意编码 ID，不含业务信息</td></tr>
+      <tr><td>最终依据</td><td><code>manifest.json</code></td><td>消息 ID、协议版本、变体和收发方都以已签名内容为准</td></tr>
+    </table>
+    <div class="note">邮件方式是异步传输，单个 ZIP 默认不超过 20MB（建议值）。加密证书应定期轮换，已处理的邮件应及时清理；首次对接的一次性密钥不能和链接走同一封邮件。</div>
+    </div>
+
+    <div class="grid g2" style="margin-top:24px;align-items:start">
+      <div class="codebox"><span class="t">本机接入地址 · endpoints</span><pre><span class="k">"endpoints"</span>: [
+  { <span class="k">"transport"</span>: <span class="s">"https"</span>,
+    <span class="k">"url"</span>: <span class="s">"https://patnex.example.com:8443/patnex/v1"</span>,
+    <span class="k">"priority"</span>: <span class="n">1</span> },
+  { <span class="k">"transport"</span>: <span class="s">"socket"</span>,
+    <span class="k">"address"</span>: <span class="s">"patnex.example.com:9443"</span>,
+    <span class="k">"priority"</span>: <span class="n">2</span> }
+]</pre></div>
+      <div class="card"><h3>🤝 传输自动协商</h3><ul>
+        <li>每个节点可以启用 HTTPS、Socket、邮件方式中的一种或多种</li>
+        <li>首次对接时，双方在加密数据中交换 endpoints 列表</li>
+        <li>在线发送时选双方都支持、优先级最高的传输，HTTPS 和 Socket 可自动切换；邮件方式由业务方显式选择</li>
+        <li>地址或端口变更时，通过 system.info / notify.general 通知好友</li>
+      </ul></div>
+    </div>
+
+    <h3 style="margin:46px 0 18px;font-size:22px;text-align:center">统一错误码</h3>
+    <div class="err">
+      <div><b>0</b><span>成功</span></div>
+      <div><b>1xxx</b><span>协议 / 报文（格式错误、版本不支持、msg_id 重复）</span></div>
+      <div><b>2xxx</b><span>认证 / 证书（无效、过期、与 ID 不匹配、已撤销）</span></div>
+      <div><b>3xxx</b><span>权限（未授权的接口、好友已停用）</span></div>
+      <div><b>4xxx</b><span>参数 / 数据（缺参、格式错误、案件不存在）</span></div>
+      <div><b>5xxx</b><span>业务处理（失败、状态不允许）</span></div>
+      <div><b>6xxx</b><span>接口能力（action 未实现）</span></div>
+      <div><b>9xxx</b><span>系统（内部错误、繁忙重试）</span></div>
+    </div>
+    <div class="note">ℹ️ 报文字段、接口地址、错误码编号是整理阶段的建议设计，用于统一实现，正式发布前需要评审确认。</div>
+  </div>
+</section>
+
+<!-- START -->
+<section id="start" class="alt">
+  <div class="wrap">
+    <div class="sh"><small>GET STARTED</small><h2>6 步快速接入</h2><p>业务系统只需要接 SDK 和回调，通信、加密、证书都由对接工具处理。</p></div>
+    <div class="steps">
+      <div class="step"><h4>选择 SDK</h4><p>选择自己技术栈的开源 SDK，配置外网地址和端口并启动服务；只用邮件方式时无需开放端口。</p></div>
+      <div class="step"><h4>自签证书</h4><p>生成本机证书，绑定本机唯一 ID。</p></div>
+      <div class="step"><h4>添加好友</h4><p>用链接 + 密钥完成证书互换和连通测试。</p></div>
+      <div class="step"><h4>设置权限</h4><p>设置我方提供的权限，获取对方提供的权限。</p></div>
+      <div class="step"><h4>能力协商</h4><p>调用 system.capabilities，确认双方都支持的接口。</p></div>
+      <div class="step"><h4>业务接入</h4><p>注册回调，接入推送和拉取接口，上线。</p></div>
+    </div>
+
+    <div class="grid g3" style="margin-top:34px">
+      <div class="card"><h3>🧰 服务方法</h3><ul><li>启动服务（端口号）</li><li>停止服务</li></ul></div>
+      <div class="card"><h3>👥 用户 / 证书方法</h3><ul><li>创建 / 修改 / 获取 / 删除授权用户</li><li>创建用户证书（绑定 ID、有效期、权限）</li><li>修改证书权限、下载 / 删除证书</li></ul></div>
+      <div class="card"><h3>✉️ 消息方法</h3><ul><li>发送消息（好友 ID、类型、内容 + 附件）；邮件方式返回加密 ZIP</li><li>导入数据包（ZIP，校验解密后触发回调）</li><li>注册监听回调（好友 ID、类型、内容）</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<!-- OPEN SOURCE -->
+<section id="opensource">
+  <div class="wrap">
+    <div class="sh"><small>OPEN SOURCE</small><h2>完全开源 · 多语言实现</h2><p>规范、对接工具和全部 SDK 都开源，代码公开可审查，没有黑盒脚本，也没有恶意程序。每家都可以自己审查、自己编译、自己部署。</p></div>
+
+    <div class="ossbanner">
+      <div class="big">🔓</div>
+      <div><h3>没有黑盒，放心放进内网</h3><p>仓库里只有可读的源代码：没有预编译二进制、混淆代码或加密脚本，也没有隐藏的网络请求或数据上报。工具只和你自己配置的好友节点通信，证书私钥和案件数据始终留在你自己的服务器上。</p></div>
+    </div>
+
+    <div class="oss">
+      <div><b>📖 代码全部公开</b><span>只有可读源代码，不放二进制、混淆代码或加密脚本</span></div>
+      <div><b>🚫 没有隐藏行为</b><span>没有遥测和数据上报，不连接规范以外的服务器</span></div>
+      <div><b>📜 构建脚本透明</b><span>构建、安装脚本可读，不允许 curl | sh 这类远程执行</span></div>
+      <div><b>📦 依赖可审查</b><span>依赖少、锁定版本，每个版本附带 SBOM 依赖清单</span></div>
+      <div><b>🔁 可复现构建</b><span>用公开源码就能构建出和官方一致的产物</span></div>
+      <div><b>✍️ 发布可验证</b><span>发布包带 SHA-256 校验值和签名，防止被篡改</span></div>
+      <div><b>🛡️ 安全流程公开</b><span>SECURITY.md 漏洞报告渠道；合并代码要经过代码评审 + 自动化安全扫描</span></div>
+      <div><b>⚖️ Apache-2.0</b><span>允许商用，带专利授权条款，适合专利商标行业（建议）</span></div>
+    </div>
+
+    <h3 style="margin:56px 0 20px;font-size:22px;text-align:center">官方多语言 SDK</h3>
+    <div class="langs">
+      <div class="lang"><div class="lg" style="background:#e76f00">Java</div><h4>Java</h4><small>Maven Central</small><p>大型代理所、企业 ERP / OA 系统</p></div>
+      <div class="lang"><div class="lg" style="background:#68217a">C#</div><h4>C#</h4><small>NuGet</small><p>.NET 企业系统、Windows 桌面端</p></div>
+      <div class="lang"><div class="lg" style="background:#00599c">C++</div><h4>C++</h4><small>vcpkg / Conan</small><p>高性能服务、已有 C/C++ 系统</p></div>
+      <div class="lang"><div class="lg" style="background:#3776ab">Py</div><h4>Python</h4><small>PyPI</small><p>快速集成、脚本工具、数据处理</p></div>
+      <div class="lang"><div class="lg" style="background:#00add8">Go</div><h4>Go</h4><small>Go Modules</small><p>云原生部署、独立对接网关</p></div>
+      <div class="lang"><div class="lg" style="background:#b7410e">Rs</div><h4>Rust</h4><small>crates.io</small><p>高安全要求的服务端组件</p></div>
+    </div>
+    <p class="caption" style="margin-top:14px">后续还可以由社区贡献更多语言（如 PHP、Node.js、Kotlin），只要通过一致性测试即可成为认证实现。</p>
+
+    <div class="diagram" style="margin-top:30px">
+      <svg viewBox="0 0 1000 330" width="1000">
+        <defs><marker id="oa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#8a96b0"/></marker></defs>
+        <style>.ot{font-size:14px;font-weight:700;fill:#fff;text-anchor:middle}.os{font-size:11.5px;fill:#d6e2ff;text-anchor:middle}.ol{stroke:#8a96b0;stroke-width:1.5;fill:none}.lt{font-size:13px;font-weight:700;fill:#fff;text-anchor:middle}</style>
+        <rect x="300" y="10" width="400" height="62" rx="14" fill="#0d1733"/>
+        <text x="500" y="37" class="ot">spec/ · 唯一规范依据</text><text x="500" y="57" class="os">OpenAPI 接口描述 · JSON Schema 报文 · 错误码 · 接口清单</text>
+        <g>
+          <rect x="20"  y="130" width="140" height="48" rx="12" fill="#e76f00"/><text x="90"  y="159" class="lt">sdk-java</text>
+          <rect x="185" y="130" width="140" height="48" rx="12" fill="#68217a"/><text x="255" y="159" class="lt">sdk-csharp</text>
+          <rect x="350" y="130" width="140" height="48" rx="12" fill="#00599c"/><text x="420" y="159" class="lt">sdk-cpp</text>
+          <rect x="515" y="130" width="140" height="48" rx="12" fill="#3776ab"/><text x="585" y="159" class="lt">sdk-python</text>
+          <rect x="680" y="130" width="140" height="48" rx="12" fill="#00add8"/><text x="750" y="159" class="lt">sdk-go</text>
+          <rect x="845" y="130" width="140" height="48" rx="12" fill="#b7410e"/><text x="915" y="159" class="lt">sdk-rust</text>
+        </g>
+        <path d="M500,72 L90,128" class="ol" marker-end="url(#oa)"/><path d="M500,72 L255,128" class="ol" marker-end="url(#oa)"/><path d="M500,72 L420,128" class="ol" marker-end="url(#oa)"/>
+        <path d="M500,72 L585,128" class="ol" marker-end="url(#oa)"/><path d="M500,72 L750,128" class="ol" marker-end="url(#oa)"/><path d="M500,72 L915,128" class="ol" marker-end="url(#oa)"/>
+        <rect x="372" y="94" width="256" height="22" rx="11" fill="#fff" stroke="#e3e8f1"/>
+        <text x="500" y="109" style="font-size:12px;fill:#55627a;text-anchor:middle">生成 / 对照实现数据模型 · 同一组 API</text>
+        <path d="M90,178 L500,240 M255,178 L500,240 M420,178 L500,240 M585,178 L500,240 M750,178 L500,240 M915,178 L500,240" class="ol" stroke-dasharray="4 4"/>
+        <rect x="250" y="240" width="500" height="70" rx="14" fill="url(#ifg)"/>
+        <text x="500" y="268" class="ot">conformance/ · 跨语言一致性测试套件</text>
+        <text x="500" y="290" class="os" style="fill:#fff">任意两种语言互相收发消息 · 首次对接 · 证书互换 · mTLS 测试，全部通过才能发布</text>
+      </svg>
+    </div>
+    <p class="caption">图 6 · 多语言一致性保障：一份规范 → 多语言 SDK → 统一的跨语言互通测试</p>
+
+    <div class="grid g2" style="margin-top:30px;align-items:start">
+      <div class="codebox"><span class="t">开源仓库结构（建议）</span><pre>patnex-standard/
+├── <span class="k">spec/</span>          <span class="c"># OpenAPI、JSON Schema、错误码</span>
+├── <span class="k">docs/</span>          <span class="c"># 规范说明、接入指南、FAQ</span>
+├── <span class="k">conformance/</span>   <span class="c"># 跨语言一致性测试</span>
+├── <span class="s">sdk-java/</span>  <span class="s">sdk-csharp/</span>  <span class="s">sdk-cpp/</span>
+├── <span class="s">sdk-python/</span>  <span class="s">sdk-go/</span>  <span class="s">sdk-rust/</span>
+├── <span class="k">examples/</span>      <span class="c"># 各语言接入示例</span>
+├── <span class="n">LICENSE</span>        <span class="c"># Apache-2.0</span>
+├── <span class="n">SECURITY.md</span>    <span class="c"># 漏洞报告流程</span>
+└── <span class="n">CONTRIBUTING.md</span></pre></div>
+      <div class="card"><h3>🧩 为什么多语言能做到一致？</h3><ul>
+        <li><b>一份规范做唯一依据</b>：所有 SDK 的数据模型都来自 spec/</li>
+        <li><b>同一组 API</b>：启动 / 停止服务、好友与证书管理、发送消息、注册回调，只按各语言习惯调整命名</li>
+        <li><b>互通测试把关</b>：每个 SDK 都要和其他语言的 SDK 实际完成对接和收发，测试通过才能发布</li>
+        <li><b>版本同步</b>：SDK 版本和规范版本对应，规范升级时同步发布</li>
+        <li><b>三种方式都实现</b>：每个 SDK 都支持 HTTPS、Socket 和邮件方式的 ZIP 打包 / 导入，基于各语言成熟的 HTTP / TLS / CMS 库；互通测试覆盖三种方式</li>
+      </ul></div>
+    </div>
+  </div>
+</section>
+
+<!-- ROADMAP -->
+<section id="roadmap" class="alt">
+  <div class="wrap">
+    <div class="sh"><small>ROADMAP</small><h2>版本演进</h2><p>规范持续迭代：定期评审，变更前提前通知，新版本尽量向下兼容。</p></div>
+    <div class="grid g2">
+      <div class="tl">
+        <div class="it"><b>2024-01 · 规范初稿</b><p>HTTPS + JSON，客户端证书认证，确定版本管理和维护原则。</p></div>
+        <div class="it"><b>2024-02 · 接口 0.0.1</b><p>第一版接口清单：可用接口、基本信息、案件查询 / 更新、接收推送指令。</p></div>
+        <div class="it"><b>2024-09 · 关系设计</b><p>三友系统（代理所端）、其他代理所、客户端系统通过统一标准接口两两互联的架构。</p></div>
+        <div class="it"><b>2025-02 · 标准设计 v2</b><p>改为 Socket + mTLS + 结构体；推送 / 拉取模型；工具分层；首次换证流程。</p></div>
+      </div>
+      <div class="tl">
+        <div class="it"><b>2025-08 · 对接功能</b><p>对接数据模型、双向权限、重新对接。</p></div>
+        <div class="it"><b>2025-10 · 数据对接请求</b><p>证书更换、案件推送 / 请求、富文本消息。</p></div>
+        <div class="it"><b>2026-11 · 规范整理版 v1.0</b><p>传输层同时支持 HTTPS 和私有 Socket（mTLS、端口自定义），业务层沿用 2025 设计；补充统一信封、错误码、接口编码。</p></div>
+        <div class="it"><b>2026-11 · 新增邮件方式</b><p>相同标准数据输入，SDK 输出含明文信息、哈希校验码和加密数据的 ZIP 包，由业务方通过邮件收发。</p></div>
+        <div class="it" style="opacity:.6"><b>下一步 · 行业推广</b><p>评审定稿 → 开源发布规范、一致性测试套件和 6 种语言 SDK → 试点代理所 / 客户 → 全面推广。</p></div>
+      </div>
+    </div>
+
+    <div class="cta" style="margin-top:56px">
+      <h2>加入行业统一标准，一起连通知识产权行业</h2>
+      <p>规范和代码全部开源。欢迎代理事务所、企业客户、系统厂商和开发者参与评审、试点，贡献各语言 SDK</p>
+      <a class="btn" href="#top">回到顶部</a>
+    </div>
+  </div>
+</section>
+
+<footer>PATNEX · 专利及商标行业统一数据通信接口规范 · 推广说明 · v1.0 整理稿 · 2026</footer>
+
+<script>
+document.querySelectorAll('.tabs button').forEach(function(b){
+  b.addEventListener('click',function(){
+    document.querySelectorAll('.tabs button').forEach(function(x){x.classList.remove('on')});
+    document.querySelectorAll('.panel').forEach(function(x){x.classList.remove('on')});
+    b.classList.add('on');
+    document.getElementById(b.dataset.t).classList.add('on');
+  });
+});
+</script>
+</body>
+</html>
